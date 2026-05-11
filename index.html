@@ -1,358 +1,417 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="PRO MAX">
-<meta name="theme-color" content="#080810">
-<title>InDriver PRO MAX</title>
-<link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#080810;--bg2:#0f0f1a;--bg3:#16162a;--card:#1a1a2e;--card2:#1f1f38;--border:#2a2a4a;--accent:#3b82f6;--accent2:#6366f1;--text:#e8e8f0;--text2:#9090b0;--rojo:#ef4444;--amarillo:#f59e0b;--verde:#10b981;--turbo:#00e676;--safe-top:env(safe-area-inset-top);--safe-bot:env(safe-area-inset-bottom)}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(59,130,246,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,8,16,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding-top:var(--safe-top)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
-.nav-logo{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.05em}
-.nav-logo span{color:var(--text2)}
-.nav-tabs{display:flex;gap:4px;background:var(--bg3);border-radius:10px;padding:3px}
-.nav-tab{padding:6px 11px;border-radius:7px;font-size:12px;font-weight:600;color:var(--text2);cursor:pointer;transition:all .2s;border:none;background:transparent;font-family:'Syne',sans-serif}
-.nav-tab.active{background:var(--card2);color:var(--text)}
-.content{padding-top:calc(64px + var(--safe-top));padding-bottom:calc(24px + var(--safe-bot));min-height:100dvh;position:relative;z-index:1}
-.screen{display:none;padding:16px}.screen.active{display:block}
-.calc-hero{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
-.calc-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:160px;height:160px;background:radial-gradient(circle,rgba(59,130,246,.12),transparent 70%);pointer-events:none}
-.hero-label{font-size:11px;font-weight:600;letter-spacing:.15em;color:var(--text2);text-transform:uppercase;margin-bottom:8px}
-.hero-decision{font-size:48px;font-weight:800;line-height:1;margin-bottom:4px;transition:all .3s}
-.hero-ganancia{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--text2)}
-.hero-ganancia .hl{color:var(--text)}
-.inputs-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.ig{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;transition:border-color .2s}
-.ig:focus-within{border-color:var(--accent)}
-.ig-label{font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--text2);text-transform:uppercase;margin-bottom:4px;display:block}
-.ig-row{display:flex;align-items:center;gap:6px}
-.ig-icon{font-size:16px}
-input[type=number]{background:transparent;border:none;outline:none;color:var(--text);font-family:'Space Mono',monospace;font-size:20px;font-weight:700;width:100%;-moz-appearance:textfield}
-input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
-.ig-unit{font-size:11px;color:var(--text2);font-weight:600;white-space:nowrap}
-.btn-calc{width:100%;padding:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:14px;color:#fff;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:.05em;transition:transform .15s,opacity .15s;margin-bottom:14px}
-.btn-calc:active{transform:scale(.98);opacity:.9}
-.desglose{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
-.dr{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--bg3);font-size:13px}
-.dr:last-child{border-bottom:none}
-.dl{color:var(--text2)}.dv{font-family:'Space Mono',monospace;font-weight:700;color:var(--text)}
-.dv.neg{color:var(--rojo)}.dv.pos{color:var(--verde)}
-.contra{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.cl{font-size:12px;color:var(--text2);font-weight:600}
-.cv{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--amarillo)}
-.btn-guard{width:100%;padding:14px;background:var(--card2);border:1px solid var(--border);border-radius:14px;color:var(--text);font-family:'Syne',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;margin-bottom:8px}
-.btn-guard:active{background:var(--card)}
-.nombre-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.nombre-wrap input[type=text]{background:transparent;border:none;outline:none;color:var(--text);font-family:'Syne',sans-serif;font-size:15px;font-weight:600;width:100%}
-.nombre-wrap input[type=text]::placeholder{color:var(--text2);font-weight:400}
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 10px;text-align:center}
-.sv{font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--text);display:block}
-.sl{font-size:9px;font-weight:600;letter-spacing:.1em;color:var(--text2);text-transform:uppercase;margin-top:2px;display:block}
-.viaje-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
-.vi-emoji{font-size:26px;min-width:34px;text-align:center}
-.vi-info{flex:1}
-.vi-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-.vi-precio{font-family:'Space Mono',monospace;font-size:16px;font-weight:700}
-.vi-hora{font-size:11px;color:var(--text2)}
-.vi-det{font-size:12px;color:var(--text2)}
-.vi-ganh{font-family:'Space Mono',monospace;font-size:13px;font-weight:700}
-.empty-state{text-align:center;padding:60px 20px;color:var(--text2)}
-.empty-icon{font-size:48px;margin-bottom:12px}
-.empty-state p{font-size:14px;line-height:1.6}
-.sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.sec-title{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--text2);text-transform:uppercase}
-.btn-clean{font-size:12px;color:var(--rojo);background:none;border:none;font-family:'Syne',sans-serif;font-weight:600;cursor:pointer;padding:4px 8px}
-.cfg-sec{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
-.cfg-title{font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
-.cfg-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--bg3)}
-.cfg-row:last-child{border-bottom:none}
-.cfg-lbl{font-size:13px;color:var(--text)}
-.cfg-sub{font-size:11px;color:var(--text2);margin-top:2px}
-.cfg-iw{display:flex;align-items:center;gap:4px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:6px 10px;min-width:90px}
-.cfg-iw input{background:transparent;border:none;outline:none;color:var(--text);font-family:'Space Mono',monospace;font-size:14px;font-weight:700;width:60px;text-align:right;-moz-appearance:textfield}
-.cfg-iw input::-webkit-inner-spin-button{-webkit-appearance:none}
-.cfg-unit{font-size:11px;color:var(--text2)}
-.btn-svcfg{width:100%;padding:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:12px;color:#fff;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;transition:opacity .2s}
-.btn-svcfg:active{opacity:.85}
-.cli-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:8px}
-.cli-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
-.cli-nombre{font-size:16px;font-weight:700}
-.cli-badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;font-family:'Space Mono',monospace}
-.cli-info{font-size:12px;color:var(--text2);line-height:1.8}
-.bt{background:rgba(0,230,118,.15);color:var(--turbo)}.bv{background:rgba(16,185,129,.15);color:var(--verde)}
-.ba{background:rgba(245,158,11,.15);color:var(--amarillo)}.br{background:rgba(239,68,68,.15);color:var(--rojo)}
-.toast{position:fixed;bottom:calc(24px + var(--safe-bot));left:50%;transform:translateX(-50%) translateY(80px);background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px 20px;font-size:13px;font-weight:600;color:var(--text);z-index:999;transition:transform .3s cubic-bezier(.34,1.56,.64,1);white-space:nowrap}
-.toast.show{transform:translateX(-50%) translateY(0)}
-.dNO{color:var(--rojo)}.dOK{color:var(--amarillo)}.dBIEN{color:var(--verde)}.dTOP{color:var(--turbo)}
-@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
-.rp{animation:pulse .4s ease}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FirmaElite PRO — Edición HD</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink:#0d1117; --paper:#f7f4ee; --gold:#b8963e; --stroke:rgba(13,17,23,0.1);
+            --p1:#2c4a6e; --p2:#7c2d6e; --cream:#faf8f3;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family:'Cormorant Garamond', serif; background:var(--paper); color:var(--ink); height:100vh; display:flex; flex-direction:column; overflow: hidden; }
+
+        header { padding:10px 20px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--stroke); background:white; z-index:100; }
+        .logo-mark { font-size:18px; font-weight:600; letter-spacing:-0.5px; }
+        .logo-mark em { color:var(--gold); font-style:italic; }
+
+        .app { display:flex; flex:1; overflow:hidden; }
+
+        @media (max-width: 850px) {
+            .app { flex-direction: column; overflow-y: auto; }
+            .sidebar { width: 100% !important; border-right: none !important; border-bottom: 1px solid var(--stroke); height: auto !important; }
+            .viewer { min-height: 600px; padding: 10px !important; }
+        }
+
+        .sidebar { width: 320px; background:var(--cream); border-right:1px solid var(--stroke); padding:15px; display:flex; flex-direction:column; gap:15px; overflow-y:auto; flex-shrink: 0; }
+        .sec-lbl { font-family:'DM Mono', monospace; font-size:9px; letter-spacing:1px; text-transform:uppercase; color:rgba(0,0,0,0.4); border-bottom:1px solid var(--stroke); padding-bottom:4px; margin-bottom: 5px; }
+
+        .profile-tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .profile-tab { padding:8px; border:1px solid var(--stroke); background:white; cursor:pointer; text-align:center; border-radius:4px; font-size:13px; transition: 0.2s; }
+        .profile-tab.active-p1 { border-color:var(--p1); background:rgba(44,74,110,0.05); font-weight: 600; }
+        .profile-tab.active-p2 { border-color:var(--p2); background:rgba(124,45,110,0.05); font-weight: 600; }
+
+        #sigCanvas { display:block; width:100%; height:120px; background: white; border: 1px solid var(--stroke); border-radius:4px; touch-action:none; cursor: crosshair; }
+
+        .saved-item { border:1px solid var(--stroke); padding:6px; background:white; display:flex; align-items:center; gap:10px; cursor:pointer; border-radius:4px; margin-bottom: 5px; }
+        .saved-item.selected { border-color:var(--gold); background:rgba(184,150,62,0.05); outline: 1px solid var(--gold); }
+        .saved-item img { height:30px; max-width:80px; object-fit:contain; background-image: radial-gradient(#ddd 0.5px, transparent 0.5px); background-size: 3px 3px; }
+
+        .viewer { background:#525659; flex:1; padding:30px; display:flex; flex-direction:column; align-items:center; overflow:auto; position:relative; }
+        #pageContainer { position:relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5); background:white; display:none; }
+        #pdfCanvas { display:block; width: 100%; height: auto; }
+        #sigLayer { position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:10; }
+
+        .sig-ov { position:absolute; pointer-events:all; cursor:move; border:1px dashed transparent; }
+        .sig-ov:hover { border-color: var(--gold); }
+        .sig-ov img { width:100%; height:100%; display:block; pointer-events:none; }
+        .ov-del { position:absolute; top:-12px; right:-12px; width:22px; height:22px; background:#ff4d4d; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; cursor:pointer; border:2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        
+        /* Redimensionador mejorado para evitar que el PDF se mueva */
+        .ov-resizer { 
+            position:absolute; bottom:-10px; right:-10px; width:24px; height:24px; 
+            background:var(--gold); cursor:se-resize; border-radius:50%; 
+            border:3px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.3); z-index: 20; 
+        }
+
+        .btn { font-family:'DM Mono', monospace; font-size:10px; text-transform:uppercase; padding:10px; border:none; border-radius:4px; cursor:pointer; text-align:center; transition: 0.2s; }
+        .btn-primary { background:var(--ink); color:white; }
+        .btn-gold { background:var(--gold); color:white; }
+        .btn-gold:disabled { opacity: 0.3; cursor: not-allowed; }
+        .btn-ghost { background:white; border:1px solid var(--stroke); color:var(--ink); }
+
+        #loading { position:fixed; inset:0; background:rgba(255,255,255,0.9); z-index:2000; display:none; align-items:center; justify-content:center; font-family:'DM Mono'; flex-direction: column; gap: 10px; }
+        .spinner { width: 30px; height: 30px; border: 3px solid #ddd; border-top-color: var(--gold); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
 </head>
 <body>
-<nav>
-  <div class="nav-inner">
-    <div class="nav-logo">PRO <span>MAX</span></div>
-    <div class="nav-tabs">
-      <button class="nav-tab active" onclick="go('calc',this)">🧮 Calc</button>
-      <button class="nav-tab" onclick="go('hist',this)">📋 Hist</button>
-      <button class="nav-tab" onclick="go('cli',this)">👤 Cli</button>
-      <button class="nav-tab" onclick="go('cfg',this)">⚙️ Cfg</button>
-    </div>
-  </div>
-</nav>
 
-<div class="content">
+<header>
+    <div class="logo-mark">Firma<em>Elite</em> PRO <small style="opacity:0.5; font-size:10px;">HD</small></div>
+    <div style="display:flex; gap:8px;">
+        <button class="btn btn-ghost" onclick="changePage(-1)">«</button>
+        <span id="pageInfo" style="font-family:'DM Mono'; font-size:11px; align-self:center; color:#666">0 / 0</span>
+        <button class="btn btn-ghost" onclick="changePage(1)">»</button>
+        <button class="btn btn-gold" id="btnDownload" disabled onclick="downloadSignedPDF()">Guardar PDF Final</button>
+    </div>
+</header>
 
-<!-- CALCULADORA -->
-<div id="s-calc" class="screen active">
-  <div class="calc-hero">
-    <div class="hero-label">Decisión del viaje</div>
-    <div class="hero-decision" id="hDec">—</div>
-    <div class="hero-ganancia" id="hGan"><span class="hl">$0</span> ganancia &nbsp;|&nbsp; <span class="hl">$0</span>/h</div>
-  </div>
-  <div class="nombre-wrap">
-    <span>👤</span>
-    <input type="text" id="iNombre" placeholder="Nombre del cliente (opcional)" autocomplete="off" autocorrect="off" autocapitalize="words">
-  </div>
-  <div class="inputs-grid">
-    <div class="ig">
-      <span class="ig-label">Precio</span>
-      <div class="ig-row"><span class="ig-icon">💰</span><input type="number" id="iPrecio" placeholder="0" inputmode="decimal" step="0.5"><span class="ig-unit">MXN</span></div>
-    </div>
-    <div class="ig">
-      <span class="ig-label">Min totales</span>
-      <div class="ig-row"><span class="ig-icon">⏱</span><input type="number" id="iMin" placeholder="0" inputmode="numeric" step="1"><span class="ig-unit">min</span></div>
-    </div>
-    <div class="ig">
-      <span class="ig-label">Km pickup</span>
-      <div class="ig-row"><span class="ig-icon">📍</span><input type="number" id="iKmP" placeholder="0.0" inputmode="decimal" step="0.1"><span class="ig-unit">km</span></div>
-    </div>
-    <div class="ig">
-      <span class="ig-label">Km destino</span>
-      <div class="ig-row"><span class="ig-icon">🏁</span><input type="number" id="iKmD" placeholder="0.0" inputmode="decimal" step="0.1"><span class="ig-unit">km</span></div>
-    </div>
-  </div>
-  <button class="btn-calc" onclick="calcular()">CALCULAR</button>
-  <div class="desglose" id="desglose" style="display:none">
-    <div class="dr"><span class="dl">Precio bruto</span><span class="dv" id="dP">—</span></div>
-    <div class="dr"><span class="dl">Comisión InDriver</span><span class="dv neg" id="dC">—</span></div>
-    <div class="dr"><span class="dl">Neto recibido</span><span class="dv" id="dN">—</span></div>
-    <div class="dr"><span class="dl">⛽ Gasolina</span><span class="dv neg" id="dG">—</span></div>
-    <div class="dr"><span class="dl">🔧 Mantenimiento</span><span class="dv neg" id="dM">—</span></div>
-    <div class="dr"><span class="dl">💵 Ganancia neta</span><span class="dv pos" id="dGan">—</span></div>
-  </div>
-  <div class="contra" id="contra" style="display:none">
-    <div><div class="cl">💬 Precio mínimo para meta</div><div style="font-size:11px;color:var(--text2);margin-top:2px">Para alcanzar $<span id="metaLbl">110</span>/h</div></div>
-    <div class="cv" id="cVal">—</div>
-  </div>
-  <button class="btn-guard" id="btnGuard" onclick="guardar()" style="display:none">✓ Guardar viaje en historial</button>
+<div class="app">
+    <aside class="sidebar">
+        <div class="sec">
+            <div class="sec-lbl">Firmante Activo</div>
+            <div class="profile-tabs">
+                <div class="profile-tab active-p1" id="tab-p1" onclick="switchProfile('p1')">Titular</div>
+                <div class="profile-tab" id="tab-p2" onclick="switchProfile('p2')">Cónyuge</div>
+            </div>
+        </div>
+
+        <div class="sec">
+            <div class="sec-lbl">Documento Base</div>
+            <button class="btn btn-ghost" onclick="document.getElementById('pdfInput').click()" style="width:100%">Cargar Documento PDF</button>
+            <input type="file" id="pdfInput" accept="application/pdf" style="display:none" onchange="handlePDFUpload(this)">
+        </div>
+
+        <div class="sec">
+            <div class="sec-lbl">Panel de Firma</div>
+            <canvas id="sigCanvas"></canvas>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:8px;">
+                <button class="btn btn-ghost" onclick="clearSig()">Limpiar</button>
+                <button class="btn btn-primary" onclick="saveDrawing()">Crear Firma</button>
+            </div>
+            <button class="btn btn-ghost" onclick="document.getElementById('sigImgInput').click()" style="width:100%; margin-top:8px;">Importar PNG/JPG</button>
+            <input type="file" id="sigImgInput" accept="image/png, image/jpeg" style="display:none" onchange="handleImageSig(this)">
+        </div>
+
+        <div class="sec">
+            <div class="sec-lbl">Firmas Listas</div>
+            <div id="savedList"></div>
+            <button class="btn btn-gold" id="btnPlace" disabled onclick="addSigToPage()" style="width:100%">Estampar en Página Actual</button>
+        </div>
+    </aside>
+
+    <main class="viewer">
+        <div id="pageContainer">
+            <canvas id="pdfCanvas"></canvas>
+            <div id="sigLayer"></div>
+        </div>
+        <div id="emptyMsg" style="color:white; opacity:0.3; margin-top:50px; text-align:center;">
+            <p>Esperando archivo PDF para procesar...</p>
+        </div>
+    </main>
 </div>
 
-<!-- HISTORIAL -->
-<div id="s-hist" class="screen">
-  <div class="stats-row" id="statsRow" style="display:none">
-    <div class="stat-card"><span class="sv" id="sVia">0</span><span class="sl">Hoy</span></div>
-    <div class="stat-card"><span class="sv" id="sGan">$0</span><span class="sl">Ganancia</span></div>
-    <div class="stat-card"><span class="sv" id="sProm">$0/h</span><span class="sl">Promedio</span></div>
-  </div>
-  <div class="sec-hdr">
-    <span class="sec-title">Historial</span>
-    <button class="btn-clean" onclick="limpiarHist()">Limpiar todo</button>
-  </div>
-  <div id="lViajes"><div class="empty-state"><div class="empty-icon">📋</div><p>Aún no hay viajes guardados.<br>Calcula y toca "Guardar".</p></div></div>
-</div>
-
-<!-- CLIENTES -->
-<div id="s-cli" class="screen">
-  <div class="sec-hdr"><span class="sec-title">Clientes frecuentes</span></div>
-  <div id="lClis"><div class="empty-state"><div class="empty-icon">👤</div><p>Los clientes aparecen aquí<br>al guardar viajes con su nombre.</p></div></div>
-</div>
-
-<!-- CONFIG -->
-<div id="s-cfg" class="screen">
-  <div class="cfg-sec">
-    <div class="cfg-title">Costos operativos</div>
-    <div class="cfg-row"><div><div class="cfg-lbl">Comisión InDriver</div><div class="cfg-sub">13.99% + IVA = 16.2284%</div></div><div class="cfg-iw"><input type="number" id="cfgCom" value="16.2284" step="0.01"><span class="cfg-unit">%</span></div></div>
-    <div class="cfg-row"><div><div class="cfg-lbl">Precio gasolina</div><div class="cfg-sub">Por litro</div></div><div class="cfg-iw"><input type="number" id="cfgGas" value="25" step="0.5"><span class="cfg-unit">MXN/L</span></div></div>
-    <div class="cfg-row"><div><div class="cfg-lbl">Rendimiento</div><div class="cfg-sub">Honda City 2026</div></div><div class="cfg-iw"><input type="number" id="cfgRend" value="8.4" step="0.1"><span class="cfg-unit">km/L</span></div></div>
-    <div class="cfg-row"><div><div class="cfg-lbl">Mantenimiento</div><div class="cfg-sub">Por kilómetro</div></div><div class="cfg-iw"><input type="number" id="cfgMant" value="1.0" step="0.1"><span class="cfg-unit">MXN/km</span></div></div>
-  </div>
-  <div class="cfg-sec">
-    <div class="cfg-title">Meta</div>
-    <div class="cfg-row"><div><div class="cfg-lbl">Meta por hora</div><div class="cfg-sub">Umbral para decisión 🟢 BIEN</div></div><div class="cfg-iw"><input type="number" id="cfgMeta" value="110" step="5"><span class="cfg-unit">MXN/h</span></div></div>
-  </div>
-  <div class="cfg-sec">
-    <div class="cfg-title">Umbrales de decisión</div>
-    <div class="cfg-row"><span class="cfg-lbl">🔴 NO</span><span class="dv" style="font-size:12px;font-family:'Space Mono'">menos de $80/h</span></div>
-    <div class="cfg-row"><span class="cfg-lbl">🟡 OK</span><span class="dv" style="font-size:12px;font-family:'Space Mono'">$80 – $110/h</span></div>
-    <div class="cfg-row"><span class="cfg-lbl">🟢 BIEN</span><span class="dv" style="font-size:12px;font-family:'Space Mono'">$110 – $140/h</span></div>
-    <div class="cfg-row"><span class="cfg-lbl">🚀 TOP</span><span class="dv" style="font-size:12px;font-family:'Space Mono'">más de $140/h</span></div>
-  </div>
-  <button class="btn-svcfg" onclick="guardarCfg()">Guardar configuración</button>
-</div>
-
-</div>
-<div class="toast" id="toast"></div>
+<div id="loading"><div class="spinner"></div><span id="loadText">Procesando...</span></div>
 
 <script>
-const CK='promax_cfg', HK='promax_hist', LK='promax_clis';
-let ultimo=null;
+    const pdfjsLib = window['pdfjs-dist/build/pdf'];
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-function getCfg(){
-  try{const c=JSON.parse(localStorage.getItem(CK)||'{}');return{com:c.com??0.162284,gas:c.gas??25,rend:c.rend??8.4,mant:c.mant??1.0,meta:c.meta??110};}
-  catch{return{com:0.162284,gas:25,rend:8.4,mant:1.0,meta:110};}
-}
+    let pdfDoc = null, pdfBytes = null, currentPDFPage = 1;
+    let activeProfile = 'p1', savedSigs = { p1: [], p2: [] }, selectedSig = null, placedSigs = []; 
+    let renderScale = 1;
 
-function guardarCfg(){
-  const c={com:parseFloat(document.getElementById('cfgCom').value)/100,gas:parseFloat(document.getElementById('cfgGas').value),rend:parseFloat(document.getElementById('cfgRend').value),mant:parseFloat(document.getElementById('cfgMant').value),meta:parseFloat(document.getElementById('cfgMeta').value)};
-  localStorage.setItem(CK,JSON.stringify(c));
-  document.getElementById('metaLbl').textContent=c.meta;
-  toast('✅ Configuración guardada');
-}
+    const sigCanvas = document.getElementById('sigCanvas');
+    const sigCtx = sigCanvas.getContext('2d');
+    let drawing = false, lastX = 0, lastY = 0;
 
-function initCfgUI(){
-  const c=getCfg();
-  document.getElementById('cfgCom').value=(c.com*100).toFixed(4);
-  document.getElementById('cfgGas').value=c.gas;
-  document.getElementById('cfgRend').value=c.rend;
-  document.getElementById('cfgMant').value=c.mant;
-  document.getElementById('cfgMeta').value=c.meta;
-  document.getElementById('metaLbl').textContent=c.meta;
-}
+    window.onload = () => {
+        sigCanvas.width = sigCanvas.offsetWidth * 2;
+        sigCanvas.height = sigCanvas.offsetHeight * 2;
+        sigCtx.scale(2,2);
+        sigCtx.lineWidth = 2; sigCtx.lineCap = 'round'; sigCtx.lineJoin = 'round'; sigCtx.strokeStyle = '#0d1117';
 
-function calcular(){
-  const c=getCfg();
-  const p=parseFloat(document.getElementById('iPrecio').value)||0;
-  const kp=parseFloat(document.getElementById('iKmP').value)||0;
-  const kd=parseFloat(document.getElementById('iKmD').value)||0;
-  const m=parseFloat(document.getElementById('iMin').value)||0;
-  const km=kp+kd;
-  if(p<=0||km<=0||m<=0){toast('⚠️ Ingresa precio, km y minutos');return;}
-  const neto=p*(1-c.com),comMx=p-neto,gas=(c.gas/c.rend)*km,mant=c.mant*km,costo=gas+mant,gan=neto-costo,ganh=m>0?(gan/m)*60:0;
-  const ganObj=(c.meta/60)*m,pMin=(costo+ganObj)/(1-c.com);
-  let emoji,dec,dc;
-  if(ganh<80){emoji='🔴';dec='NO';dc='dNO';}else if(ganh<110){emoji='🟡';dec='OK';dc='dOK';}else if(ganh<140){emoji='🟢';dec='BIEN';dc='dBIEN';}else{emoji='🚀';dec='TOP';dc='dTOP';}
-  const hd=document.getElementById('hDec');
-  hd.textContent=`${emoji} ${dec}`;hd.className=`hero-decision rp ${dc}`;
-  setTimeout(()=>hd.classList.remove('rp'),400);
-  document.getElementById('hGan').innerHTML=`<span class="hl">$${gan.toFixed(0)}</span> ganancia &nbsp;|&nbsp; <span class="hl ${dc}">$${ganh.toFixed(0)}</span>/h`;
-  document.getElementById('dP').textContent=`$${p.toFixed(2)}`;
-  document.getElementById('dC').textContent=`-$${comMx.toFixed(2)}`;
-  document.getElementById('dN').textContent=`$${neto.toFixed(2)}`;
-  document.getElementById('dG').textContent=`-$${gas.toFixed(2)}`;
-  document.getElementById('dM').textContent=`-$${mant.toFixed(2)}`;
-  document.getElementById('dGan').textContent=`$${gan.toFixed(2)}`;
-  document.getElementById('desglose').style.display='block';
-  document.getElementById('cVal').textContent=pMin>p?`$${Math.ceil(pMin)}`:'✅ Precio OK';
-  document.getElementById('contra').style.display='flex';
-  document.getElementById('btnGuard').style.display='block';
-  ultimo={p,km,kp,kd,m,neto,costo,gan,ganh,dec,emoji};
-}
+        const getP = (e) => {
+            const rect = sigCanvas.getBoundingClientRect();
+            const ev = e.touches ? e.touches[0] : e;
+            return { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
+        };
 
-['iPrecio','iKmP','iKmD','iMin'].forEach(id=>{
-  document.getElementById(id).addEventListener('input',()=>{
-    const p=parseFloat(document.getElementById('iPrecio').value)||0;
-    const k=(parseFloat(document.getElementById('iKmP').value)||0)+(parseFloat(document.getElementById('iKmD').value)||0);
-    const m=parseFloat(document.getElementById('iMin').value)||0;
-    if(p>0&&k>0&&m>0)calcular();
-  });
-});
+        const start = (e) => { 
+            drawing = true; 
+            const p = getP(e);
+            [lastX, lastY] = [p.x, p.y];
+        };
 
-function getHist(){try{return JSON.parse(localStorage.getItem(HK)||'[]');}catch{return[];}}
+        const move = (e) => { 
+            if(!drawing) return; 
+            const p = getP(e);
+            sigCtx.beginPath();
+            sigCtx.moveTo(lastX, lastY);
+            sigCtx.lineTo(p.x, p.y);
+            sigCtx.stroke();
+            [lastX, lastY] = [p.x, p.y];
+            e.preventDefault(); 
+        };
 
-function guardar(){
-  if(!ultimo)return;
-  const nombre=document.getElementById('iNombre').value.trim();
-  const now=new Date();
-  const fecha=now.toLocaleDateString('es-MX',{day:'2-digit',month:'2-digit',year:'2-digit'})+' '+now.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
-  const v={...ultimo,nombre,fecha,hora:now.getHours(),ts:now.getTime()};
-  const h=getHist();h.unshift(v);if(h.length>100)h.pop();
-  localStorage.setItem(HK,JSON.stringify(h));
-  if(nombre)regCliente(nombre,v);
-  toast(`✅ Guardado${nombre?' — '+nombre:''}`);
-  document.getElementById('btnGuard').style.display='none';
-  ['iPrecio','iKmP','iKmD','iMin'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('iNombre').value='';
-  document.getElementById('hDec').textContent='—';document.getElementById('hDec').className='hero-decision';
-  document.getElementById('hGan').innerHTML='<span class="hl">$0</span> ganancia &nbsp;|&nbsp; <span class="hl">$0</span>/h';
-  document.getElementById('desglose').style.display='none';document.getElementById('contra').style.display='none';
-  ultimo=null;
-}
+        const stop = () => drawing = false;
 
-function renderHist(){
-  const h=getHist();
-  const hoy=new Date().toLocaleDateString('es-MX',{day:'2-digit',month:'2-digit',year:'2-digit'});
-  const hoyV=h.filter(v=>v.fecha.startsWith(hoy));
-  const sr=document.getElementById('statsRow');
-  if(hoyV.length>0){
-    sr.style.display='grid';
-    const gt=hoyV.reduce((s,v)=>s+v.gan,0),mt=hoyV.reduce((s,v)=>s+v.m,0),pr=mt>0?(gt/mt)*60:0;
-    document.getElementById('sVia').textContent=hoyV.length;
-    document.getElementById('sGan').textContent=`$${gt.toFixed(0)}`;
-    document.getElementById('sProm').textContent=`$${pr.toFixed(0)}/h`;
-  }else sr.style.display='none';
-  const cm={NO:'var(--rojo)',OK:'var(--amarillo)',BIEN:'var(--verde)',TOP:'var(--turbo)'};
-  document.getElementById('lViajes').innerHTML=h.length===0
-    ?'<div class="empty-state"><div class="empty-icon">📋</div><p>Aún no hay viajes guardados.<br>Calcula y toca "Guardar".</p></div>'
-    :h.map(v=>`<div class="viaje-item"><div class="vi-emoji">${v.emoji||'🚗'}</div><div class="vi-info"><div class="vi-top"><span class="vi-precio" style="color:${cm[v.dec]||'var(--text)'}">$${v.p?.toFixed(0)} ${v.dec}</span><span class="vi-hora">${v.fecha}</span></div><div class="vi-det">${v.km?.toFixed(1)}km · ${v.m}min${v.nombre?' · 👤 '+v.nombre:''}</div></div><div class="vi-ganh" style="color:${cm[v.dec]||'var(--text)'}">$${v.ganh?.toFixed(0)}/h</div></div>`).join('');
-}
+        sigCanvas.addEventListener('mousedown', start); sigCanvas.addEventListener('mousemove', move); window.addEventListener('mouseup', stop);
+        sigCanvas.addEventListener('touchstart', start, {passive: false}); sigCanvas.addEventListener('touchmove', move, {passive: false});
+    };
 
-function limpiarHist(){if(!confirm('¿Borrar todo el historial?'))return;localStorage.removeItem(HK);renderHist();toast('🗑 Historial borrado');}
+    function clearSig() { sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height); }
+    
+    function saveDrawing() { 
+        const data = sigCtx.getImageData(0,0, sigCanvas.width, sigCanvas.height).data;
+        if (!data.some(channel => channel !== 0)) return; 
+        addSigToList(sigCanvas.toDataURL()); 
+        clearSig(); 
+    }
 
-function getClis(){try{return JSON.parse(localStorage.getItem(LK)||'{}');}catch{return {};}}
+    function removeWhiteBackground(imgElement) {
+        const tempCanvas = document.createElement('canvas');
+        const tCtx = tempCanvas.getContext('2d');
+        tempCanvas.width = imgElement.width;
+        tempCanvas.height = imgElement.height;
+        tCtx.drawImage(imgElement, 0, 0);
 
-function regCliente(nombre,v){
-  const cs=getClis(),k=nombre.toLowerCase().trim();
-  if(!cs[k])cs[k]={nombre,viajes:[]};
-  cs[k].viajes.unshift({fecha:v.fecha,hora:v.hora,p:v.p,ganh:v.ganh,km:v.km});
-  if(cs[k].viajes.length>20)cs[k].viajes.pop();
-  localStorage.setItem(LK,JSON.stringify(cs));
-}
+        const imgData = tCtx.getImageData(0, 0, tempCanvas.width, tempCanvas.height);
+        const data = imgData.data;
 
-function moda(arr){if(!arr.length)return'?';const f={};arr.forEach(v=>f[v]=(f[v]||0)+1);return Object.entries(f).sort((a,b)=>b[1]-a[1])[0][0];}
+        for (let i = 0; i < data.length; i += 4) {
+            const r = data[i], g = data[i + 1], b = data[i + 2];
+            const diff = Math.sqrt(Math.pow(255-r,2) + Math.pow(255-g,2) + Math.pow(255-b,2));
+            if (diff < 60) data[i + 3] = 0;
+        }
+        tCtx.putImageData(imgData, 0, 0);
+        return tempCanvas.toDataURL('image/png');
+    }
 
-function renderClis(){
-  const cs=getClis();
-  const arr=Object.values(cs).filter(c=>c.viajes.length>=1).sort((a,b)=>b.viajes.length-a.viajes.length);
-  if(arr.length===0){document.getElementById('lClis').innerHTML='<div class="empty-state"><div class="empty-icon">👤</div><p>Los clientes aparecen aquí<br>al guardar viajes con su nombre.</p></div>';return;}
-  document.getElementById('lClis').innerHTML=arr.map(c=>{
-    const pr=c.viajes.reduce((s,v)=>s+v.ganh,0)/c.viajes.length;
-    const hf=moda(c.viajes.map(v=>v.hora));
-    const ul=c.viajes[0];
-    const bc=pr>=140?'bt':pr>=110?'bv':pr>=80?'ba':'br';
-    const bt=pr>=140?`🚀 $${pr.toFixed(0)}/h`:pr>=110?`🟢 $${pr.toFixed(0)}/h`:pr>=80?`🟡 $${pr.toFixed(0)}/h`:`🔴 $${pr.toFixed(0)}/h`;
-    return`<div class="cli-item" ondblclick="delCli('${c.nombre.replace(/'/g,"\\'")}')"><div class="cli-hdr"><div class="cli-nombre">👤 ${c.nombre}</div><div class="cli-badge ${bc}">${bt}</div></div><div class="cli-info">${c.viajes.length} viajes · 🕐 Frecuente ~${hf}:00h<br>Último: ${ul.fecha} — $${ul.p?.toFixed(0)} · ${ul.km?.toFixed(1)}km<br><span style="color:#555566;font-size:10px">Doble toque para eliminar</span></div></div>`;
-  }).join('');
-}
+    function handleImageSig(i) {
+        const f = i.files[0];
+        if(f) {
+            toggleLoading(true, "Limpiando fondo...");
+            const r = new FileReader();
+            r.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const transparentUrl = removeWhiteBackground(img);
+                    addSigToList(transparentUrl);
+                    toggleLoading(false);
+                };
+                img.src = e.target.result;
+            };
+            r.readAsDataURL(f);
+        }
+    }
+    
+    function addSigToList(url) {
+        const id = Date.now();
+        savedSigs[activeProfile].push({ id, url });
+        renderSavedList();
+    }
 
-function delCli(n){if(!confirm(`¿Eliminar a ${n}?`))return;const cs=getClis();delete cs[n.toLowerCase().trim()];localStorage.setItem(LK,JSON.stringify(cs));renderClis();toast('🗑 Eliminado');}
+    function renderSavedList() {
+        const c = document.getElementById('savedList'); c.innerHTML = '';
+        savedSigs[activeProfile].forEach(s => {
+            const d = document.createElement('div');
+            d.className = `saved-item ${selectedSig?.id === s.id ? 'selected' : ''}`;
+            d.onclick = () => { selectedSig = s; document.getElementById('btnPlace').disabled = false; renderSavedList(); };
+            d.innerHTML = `<img src="${s.url}"> <span style="font-size:9px; color:gray; font-family:monospace;">ID-${s.id.toString().slice(-4)}</span>`;
+            c.appendChild(d);
+        });
+    }
 
-function go(id,btn){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById('s-'+id).classList.add('active');
-  btn.classList.add('active');
-  if(id==='hist')renderHist();
-  if(id==='cli')renderClis();
-}
+    async function handlePDFUpload(i) {
+        const f = i.files[0]; if(!f) return;
+        toggleLoading(true, "Cargando PDF...");
+        pdfBytes = await f.arrayBuffer();
+        pdfDoc = await pdfjsLib.getDocument({data: pdfBytes.slice(0)}).promise;
+        document.getElementById('emptyMsg').style.display='none';
+        document.getElementById('pageContainer').style.display='block';
+        document.getElementById('btnDownload').disabled=false;
+        renderPDFPage(1);
+        toggleLoading(false);
+    }
 
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+    async function renderPDFPage(n) {
+        currentPDFPage = n;
+        const page = await pdfDoc.getPage(n);
+        const dpr = window.devicePixelRatio || 1;
+        const viewerWidth = Math.min(window.innerWidth - 40, 800);
+        
+        const baseViewport = page.getViewport({scale: 1});
+        renderScale = viewerWidth / baseViewport.width;
+        
+        const viewport = page.getViewport({ scale: renderScale * dpr });
+        const canvas = document.getElementById('pdfCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        canvas.style.width = (viewport.width / dpr) + "px";
+        canvas.style.height = (viewport.height / dpr) + "px";
+        
+        await page.render({canvasContext: ctx, viewport: viewport}).promise;
+        
+        const sigLayer = document.getElementById('sigLayer');
+        sigLayer.style.width = canvas.style.width;
+        sigLayer.style.height = canvas.style.height;
+        
+        document.getElementById('pageInfo').textContent = `${n} / ${pdfDoc.numPages}`;
+        renderPlacedSigs();
+    }
 
-initCfgUI();
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('/sw.js').catch(()=>{});
-}
+    function addSigToPage() {
+        if(!selectedSig) return;
+        placedSigs.push({ 
+            id: Date.now(), 
+            url: selectedSig.url, 
+            x: 50, y: 50, w: 150, h: 75, 
+            page: currentPDFPage
+        });
+        renderPlacedSigs();
+    }
+
+    function renderPlacedSigs() {
+        const l = document.getElementById('sigLayer'); l.innerHTML = '';
+        placedSigs.filter(s => s.page === currentPDFPage).forEach(s => {
+            const div = document.createElement('div');
+            div.className = 'sig-ov';
+            div.style.cssText = `left:${s.x}px; top:${s.y}px; width:${s.w}px; height:${s.h}px;`;
+            div.innerHTML = `<img src="${s.url}"><div class="ov-del" onclick="removeSig(${s.id})">✕</div><div class="ov-resizer"></div>`;
+            
+            // --- GESTIÓN DE ARRASTRE BLOQUEANDO SCROLL ---
+            const startDrag = (e) => {
+                if(e.target.className === 'ov-resizer' || e.target.className === 'ov-del') return;
+                e.preventDefault(); e.stopPropagation();
+
+                const ev = e.touches ? e.touches[0] : e;
+                let ox = ev.clientX - s.x, oy = ev.clientY - s.y;
+
+                const move = (me) => {
+                    me.preventDefault(); me.stopPropagation();
+                    const mev = me.touches ? me.touches[0] : me;
+                    s.x = mev.clientX - ox; s.y = mev.clientY - oy;
+                    div.style.left = s.x+'px'; div.style.top = s.y+'px';
+                };
+
+                const stop = () => {
+                    document.removeEventListener('mousemove', move);
+                    document.removeEventListener('touchmove', move);
+                };
+                document.addEventListener('mousemove', move, { passive: false });
+                document.addEventListener('touchmove', move, { passive: false });
+                document.addEventListener('mouseup', stop);
+                document.addEventListener('touchend', stop);
+            };
+
+            // --- GESTIÓN DE REDIMENSIONADO BLOQUEANDO SCROLL ---
+            const startResize = (e) => {
+                e.preventDefault(); e.stopPropagation();
+
+                const ev = e.touches ? e.touches[0] : e;
+                let ow = s.w, oh = s.h, ox = ev.clientX, oy = ev.clientY;
+
+                const move = (me) => {
+                    me.preventDefault(); me.stopPropagation();
+                    const mev = me.touches ? me.touches[0] : me;
+                    s.w = Math.max(40, ow + (mev.clientX - ox));
+                    s.h = Math.max(20, oh + (mev.clientY - oy));
+                    div.style.width = s.w+'px'; div.style.height = s.h+'px';
+                };
+
+                const stop = () => {
+                    document.removeEventListener('mousemove', move);
+                    document.removeEventListener('touchmove', move);
+                };
+                document.addEventListener('mousemove', move, { passive: false });
+                document.addEventListener('touchmove', move, { passive: false });
+                document.addEventListener('mouseup', stop);
+                document.addEventListener('touchend', stop);
+            };
+
+            div.addEventListener('mousedown', startDrag);
+            div.addEventListener('touchstart', startDrag, { passive: false });
+            
+            const resizer = div.querySelector('.ov-resizer');
+            resizer.addEventListener('mousedown', startResize);
+            resizer.addEventListener('touchstart', startResize, { passive: false });
+            
+            l.appendChild(div);
+        });
+    }
+
+    function removeSig(id) { placedSigs = placedSigs.filter(s => s.id !== id); renderPlacedSigs(); }
+    
+    function changePage(d) { 
+        if(pdfDoc && currentPDFPage+d > 0 && currentPDFPage+d <= pdfDoc.numPages) renderPDFPage(currentPDFPage+d); 
+    }
+
+    function switchProfile(p) { 
+        activeProfile = p; 
+        document.getElementById('tab-p1').className = p==='p1'?'profile-tab active-p1':'profile-tab'; 
+        document.getElementById('tab-p2').className = p==='p2'?'profile-tab active-p2':'profile-tab'; 
+        selectedSig = null;
+        document.getElementById('btnPlace').disabled = true;
+        renderSavedList(); 
+    }
+
+    async function downloadSignedPDF() {
+        toggleLoading(true, "Generando documento final...");
+        try {
+            const pdfDocLib = await PDFLib.PDFDocument.load(pdfBytes);
+            const pages = pdfDocLib.getPages();
+
+            for(const s of placedSigs) {
+                const page = pages[s.page - 1];
+                const { width, height } = page.getSize();
+                const sc = width / (document.getElementById('pdfCanvas').offsetWidth);
+                
+                const img = await pdfDocLib.embedPng(s.url);
+                page.drawImage(img, { 
+                    x: s.x * sc, 
+                    y: height - (s.y * sc) - (s.h * sc), 
+                    width: s.w * sc, 
+                    height: s.h * sc 
+                });
+            }
+            
+            const b = await pdfDocLib.save();
+            const blob = new Blob([b], {type: 'application/pdf'});
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Firmado_${Date.now()}.pdf`; link.click();
+        } catch (err) {
+            alert("Error al generar PDF: " + err.message);
+        }
+        toggleLoading(false);
+    }
+
+    function toggleLoading(show, text = "Procesando...") {
+        const l = document.getElementById('loading');
+        document.getElementById('loadText').innerText = text;
+        l.style.display = show ? 'flex' : 'none';
+    }
 </script>
 </body>
 </html>
